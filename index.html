@@ -9,14 +9,11 @@
   <link rel="icon" type="image/png" href="./favicon.png?v=3">
   <link rel="apple-touch-icon" href="./favicon.png?v=3">
   <link rel="preload" as="image" href="./bg.jpg">
-  <link rel="preload" as="image" href="./logo.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
       --bg-base: #091321;
-      --ui-red: #ee5258;
-      --ui-red-deep: #ce2e36;
       --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -29,8 +26,6 @@
       background: var(--bg-base);
       overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif;
-      color: #f8fafc;
-      -webkit-font-smoothing: antialiased;
     }
 
     #loader {
@@ -44,8 +39,8 @@
       opacity: 1;
       visibility: visible;
       transition:
-        opacity 420ms var(--ease-liquid),
-        visibility 420ms var(--ease-liquid);
+        opacity 360ms var(--ease-liquid),
+        visibility 360ms var(--ease-liquid);
     }
 
     #loader.is-hidden {
@@ -56,148 +51,164 @@
 
     .splash-bg {
       position: absolute;
-      inset: -16px;
+      inset: 0;
       z-index: 0;
       background-image:
-        linear-gradient(180deg, rgba(10, 16, 26, .42) 0%, rgba(10, 16, 26, .58) 100%),
+        linear-gradient(180deg, rgba(10, 16, 26, .34) 0%, rgba(10, 16, 26, .48) 100%),
         url("./bg.jpg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
-      filter: brightness(.78) contrast(.92) saturate(.88) blur(10px);
-      transform: scale(1.04) translateZ(0);
-      transition: filter 420ms var(--ease-liquid), transform 420ms var(--ease-liquid);
+      filter: brightness(.78) contrast(.92) saturate(.88);
+      transform: translateZ(0);
     }
 
-    #loader.is-hidden .splash-bg {
-      filter: brightness(.78) contrast(.92) saturate(.88) blur(0px);
-      transform: scale(1) translateZ(0);
-    }
-
-    .splash-card {
+    /* Blank Liquid Glass Skeleton matching real .glass-shell 1:1 */
+    .skeleton-shell {
       position: relative;
       z-index: 1;
-      width: min(86vw, 292px);
-      padding: 28px 24px 24px;
-      border-radius: 22px;
-      background: rgba(18, 24, 34, .34);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      width: min(100%, 430px);
+      padding: 24px 22px 21px;
+      border-radius: 18px;
+      background: rgba(18, 24, 34, .24);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, .22),
-        0 24px 56px -12px rgba(0, 0, 0, .36),
-        inset 0 1px 0 rgba(255, 255, 255, .10);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transform: translate3d(0, 0, 0) scale(1);
-      animation: cardEnter 440ms var(--ease-liquid) both;
-      transition: transform 380ms var(--ease-liquid), opacity 340ms var(--ease-liquid);
+        0 8px 24px 0 rgba(0, 0, 0, .18),
+        0 20px 46px -12px rgba(0, 0, 0, .28);
+      overflow: hidden;
+      transform: translate3d(0, 0, 0);
     }
 
-    #loader.is-hidden .splash-card {
-      transform: translate3d(0, -6px, 0) scale(.96);
-      opacity: 0;
-    }
-
-    .logo-wrap {
-      position: relative;
-      width: 78px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 14px;
-    }
-
-    .logo-glow {
+    /* Moving Liquid Glass Glint Sweep */
+    .skeleton-shell::after {
+      content: "";
       position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(238, 82, 88, .32) 0%, rgba(238, 82, 88, 0) 68%);
-      animation: glowPulse 2.4s ease-in-out infinite;
+      inset: -30% -60%;
+      z-index: 3;
       pointer-events: none;
-    }
-
-    .logo-img {
-      position: relative;
-      z-index: 1;
-      width: 68px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .34));
-      animation: logoFloat 2.4s ease-in-out infinite;
+      background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 32%,
+        rgba(255, 255, 255, .04) 42%,
+        rgba(255, 255, 255, .18) 50%,
+        rgba(255, 255, 255, .04) 58%,
+        rgba(255, 255, 255, 0) 68%
+      );
+      transform: translate3d(-55%, 0, 0);
+      animation: glintSweep 1.7s var(--ease-liquid) infinite;
       will-change: transform;
     }
 
-    .splash-title {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: .04em;
-      color: rgba(248, 250, 252, .96);
-    }
-
-    .splash-sub {
-      margin: 3px 0 18px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .02em;
-      color: var(--ui-red);
-    }
-
-    .shimmer-track {
+    .sk-slot {
       position: relative;
-      width: 152px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .13);
       overflow: hidden;
     }
 
-    .shimmer-bar {
+    .sk-slot::after {
+      content: "";
       position: absolute;
-      inset: 0 auto 0 0;
-      width: 46%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(238, 82, 88, .15), var(--ui-red) 55%, rgba(255, 255, 255, .9));
-      box-shadow: 0 0 12px rgba(238, 82, 88, .55);
-      animation: shimmerSlide 1.35s var(--ease-liquid) infinite;
+      inset: 0;
+      background: linear-gradient(
+        108deg,
+        transparent 24%,
+        rgba(255, 255, 255, .14) 50%,
+        transparent 76%
+      );
+      transform: translate3d(-115%, 0, 0);
+      animation: slotGlint 1.7s var(--ease-liquid) infinite;
       will-change: transform;
     }
 
-    .splash-status {
-      margin: 12px 0 0;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: .01em;
-      color: rgba(226, 232, 240, .64);
+    .sk-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
     }
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 10px, 0) scale(.97);
+    .sk-title {
+      width: 62%;
+      height: 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .16);
+    }
+
+    .sk-day {
+      width: 52px;
+      height: 13px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: rgba(238, 82, 88, .28);
+    }
+
+    .sk-tabs {
+      height: 48px;
+      padding: 4px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .10);
+      box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .sk-tab-pill {
+      height: 100%;
+      border-radius: 14px;
+      background: rgba(18, 24, 34, .26);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .16);
+    }
+
+    .sk-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sk-field {
+      width: 100%;
+      height: 55px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .10);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .10);
+    }
+
+    .sk-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(212, 48, 56, .34), rgba(164, 36, 42, .30));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .14);
+    }
+
+    .sk-footer {
+      width: 56%;
+      height: 11px;
+      margin: 16px auto 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .12);
+    }
+
+    @keyframes glintSweep {
+      0%   { transform: translate3d(-55%, 0, 0); }
+      100% { transform: translate3d(55%, 0, 0); }
+    }
+
+    @keyframes slotGlint {
+      0%   { transform: translate3d(-115%, 0, 0); }
+      100% { transform: translate3d(115%, 0, 0); }
+    }
+
+    @media (max-width: 440px) {
+      #loader { padding: 14px 12px; }
+      .skeleton-shell {
+        padding: 20px 16px 18px;
+        border-radius: 18px;
       }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50%      { transform: translate3d(0, -3px, 0) scale(1.025); }
-    }
-
-    @keyframes glowPulse {
-      0%, 100% { opacity: .68; transform: scale(.96); }
-      50%      { opacity: 1; transform: scale(1.08); }
-    }
-
-    @keyframes shimmerSlide {
-      0%   { transform: translate3d(-110%, 0, 0); }
-      100% { transform: translate3d(250%, 0, 0); }
     }
 
     #appFrame {
@@ -213,29 +224,33 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .logo-img, .logo-glow, .shimmer-bar, .splash-card {
+      .skeleton-shell::after,
+      .sk-slot::after {
         animation: none !important;
       }
-      #loader, .splash-bg, .splash-card {
-        transition: opacity 180ms ease !important;
+      #loader {
+        transition: opacity 160ms ease !important;
       }
     }
   </style>
 </head>
 <body>
-  <div id="loader" role="status" aria-live="polite">
+  <div id="loader" role="status" aria-label="Memuat Presensi Piket Lab ELC dan IoE">
     <div class="splash-bg" aria-hidden="true"></div>
-    <div class="splash-card">
-      <div class="logo-wrap">
-        <div class="logo-glow" aria-hidden="true"></div>
-        <img class="logo-img" src="./logo.png" alt="Logo Lab ELC &amp; IoE" width="68" height="51">
+    <div class="skeleton-shell" aria-hidden="true">
+      <div class="sk-header">
+        <div class="sk-title sk-slot"></div>
+        <div class="sk-day sk-slot"></div>
       </div>
-      <p class="splash-title">PRESENSI PIKET</p>
-      <p class="splash-sub">Lab ELC &amp; IoE</p>
-      <div class="shimmer-track" aria-hidden="true">
-        <div class="shimmer-bar"></div>
+      <div class="sk-tabs sk-slot">
+        <div class="sk-tab-pill"></div>
       </div>
-      <p class="splash-status">Menyiapkan form...</p>
+      <div class="sk-stack">
+        <div class="sk-field sk-slot"></div>
+        <div class="sk-field sk-slot"></div>
+        <div class="sk-btn sk-slot"></div>
+      </div>
+      <div class="sk-footer sk-slot"></div>
     </div>
   </div>
 
@@ -254,7 +269,7 @@
       const frame = document.getElementById('appFrame');
       const loader = document.getElementById('loader');
       const startedAt = Date.now();
-      const MIN_SPLASH_MS = 360;
+      const MIN_SPLASH_MS = 300;
       let selesai = false;
 
       function sembunyikanLoader() {
